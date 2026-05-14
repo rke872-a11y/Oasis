@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  
+  --color-primary: #5A5A40; /* Olive */
+  --color-secondary: #f5f5f0; /* Warm white */
+  --color-accent: #E6D5B8; /* Sand */
+  --color-muted: #8E9299;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-secondary)] text-gray-900 font-sans antialiased;
+  }
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+.glass {
+  @apply bg-white/40 backdrop-blur-md border border-white/20;
+}
+
+.markdown-body {
+  @apply font-serif text-lg leading-relaxed space-y-4;
+}
+
+.markdown-body p {
+  @apply mb-4;
+}
+
+.markdown-body strong {
+  @apply font-semibold text-[var(--color-primary)];
+}
+
+.markdown-body em {
+  @apply italic;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
